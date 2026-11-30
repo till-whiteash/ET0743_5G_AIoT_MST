@@ -1,0 +1,470 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ET0743 5G &amp; AIoT MST Practice Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: the same engineering-notebook look as the Space Drill. A sticky filter bar over one long numbered list of question cards. Light only, on purpose. */
+:root{
+  --bg:#f6f8f4; --grid:#dfe8ef; --panel:#fffefb; --panel2:#f1f5f8; --line:#d3dce4;
+  --fg:#1d2733; --mute:#56636f; --accent:#245c9e; --accent-soft:#e3edf8; --hl:#fff38f;
+  --ok:#2c7a4b; --ok-soft:#e2f2e7; --bad:#b84a3e; --bad-soft:#fbe7e3; --warn:#8a5a00; --warn-soft:#fff4d6; --margin:#e8a7a0;
+  --display:"Source Serif 4",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --hand:"Kalam","Segoe Print",cursive; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--fg);font:16px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.intro{padding-block:28px 8px}
+h1{font:700 2rem/1.2 var(--display);margin:0;text-wrap:balance}
+.eyebrow{font:400 1rem var(--hand);color:var(--accent)}
+.lede{color:var(--mute);max-width:68ch;margin:8px 0 0}
+.summary{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font:500 .85rem var(--mono);color:var(--mute)}
+.summary b{color:var(--fg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(29,39,51,.05)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;padding-block:10px}
+.bar label{display:flex;flex-direction:column;font-size:.75rem;color:var(--mute);gap:2px}
+select,input,button{font:inherit;color:inherit}
+select,input[type=search]{padding:6px 8px;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
+input[type=search]{width:180px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:6px 12px;font-weight:600;cursor:pointer}
+.btn.on{background:var(--hl);border-color:var(--warn)}
+.count{margin-left:auto;font:500 .85rem var(--mono);color:var(--mute);align-self:center}
+main{padding-block:16px 60px;display:flex;flex-direction:column;gap:14px}
+.sechead{font:700 1.25rem var(--display);margin-top:14px;padding-bottom:4px;border-bottom:1.5px solid var(--fg)}
+.sechead small{font:400 1rem var(--hand);color:var(--accent);margin-left:8px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px 16px 48px;position:relative;background-image:linear-gradient(90deg,transparent 32px,var(--margin) 32px,var(--margin) 33.5px,transparent 33.5px);box-shadow:0 1px 2px rgba(29,39,51,.05)}
+.qn{position:absolute;left:4px;top:16px;width:26px;text-align:center;font:700 .95rem var(--hand);color:var(--accent)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.badge{font:600 .7rem var(--mono);padding:2px 7px;border-radius:2px;background:var(--panel2);color:var(--mute)}
+.badge.mc{background:var(--accent-soft);color:var(--accent)}
+.badge.maq{background:var(--accent);color:#fff}
+.badge.tut{background:var(--hl);color:var(--fg)}
+.badge.flag{background:var(--warn-soft);color:var(--warn)}
+.stem{font:400 1.1rem/1.45 var(--display);margin:0}
+ol.opts{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+ol.opts button{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:2px;background:var(--panel);padding:7px 10px;cursor:pointer}
+ol.opts .k{font:700 1rem var(--hand);color:var(--accent);min-width:1.4em}
+ol.opts .box{flex:none;width:16px;height:16px;margin-top:4px;border:1.5px solid var(--mute);border-radius:50%}
+.maqq ol.opts .box{border-radius:3px}
+ol.opts button.sel{border-color:var(--accent);background:var(--accent-soft)}
+ol.opts button.sel .box{background:var(--accent);border-color:var(--accent)}
+ol.opts button.right{border-color:var(--ok);background:var(--ok-soft)}
+ol.opts button.right .box{background:var(--ok);border-color:var(--ok)}
+ol.opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+ol.opts button.wrong .box{background:var(--bad);border-color:var(--bad)}
+ol.opts button.missed{border-color:var(--ok);border-style:dashed}
+ol.opts button:disabled{cursor:default;color:var(--fg)}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ans{margin-top:10px;padding:10px 12px;border-left:3px solid var(--ok);background:var(--panel2);font-size:.95rem}
+.ans .key{font:700 1.05rem var(--hand);color:var(--ok)}
+.ans .res{font:700 1.05rem var(--hand)}
+.ans .res.good{color:var(--ok)} .ans .res.bad{color:var(--bad)}
+.ans .src{color:var(--mute);font-size:.85rem}
+.ans .flagtxt{margin-top:6px;padding:6px 8px;background:var(--warn-soft);border-radius:2px;color:var(--fg)}
+.ans .flagtxt b{color:var(--warn)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.count{margin-left:0;width:100%} input[type=search]{width:140px} .q{padding-left:40px;background-image:linear-gradient(90deg,transparent 26px,var(--margin) 26px,var(--margin) 27.5px,transparent 27.5px)} .qn{width:22px;left:2px}}
+.startbox{margin-top:14px;padding:16px 18px;background:var(--panel);border:1.5px solid var(--accent);border-radius:4px}
+.startbox h2{font:700 1.3rem var(--display);margin:0}
+.startbox p{margin:4px 0;color:var(--mute)}
+.row2{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-top:8px}
+.row2 label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:2px}
+.row2 label.chk{flex-direction:row;align-items:center;gap:6px;font-size:.95rem;color:var(--fg)}
+.btn.go{background:var(--accent);color:#fff;border-color:var(--accent);padding:8px 18px}
+.hint{font-size:.85rem}
+.test{padding-block:20px 60px}
+.thead{display:flex;gap:16px;align-items:center;font:600 .95rem var(--mono);color:var(--mute)}
+.thead #tScore{color:var(--ok)}
+.thead .btn{margin-left:auto}
+.tbar{height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:8px 0 16px}
+.tbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.fbmsg{color:var(--bad);font-size:.9rem}
+.result{text-align:center;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.result .big{font:700 3rem var(--display)}
+.result .pc{font:700 1.4rem var(--hand);color:var(--accent)}
+.result .acts{justify-content:center}
+.rvh{font:700 1.2rem var(--display);margin:22px 0 8px}
+.rv{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--bad);border-radius:3px;padding:10px 14px;margin-bottom:10px}
+.rv p{margin:4px 0}.rv .bad{color:var(--bad)}.rv .good{color:var(--ok);font-weight:600}.rv .src{color:var(--mute);font-size:.88rem}
+.allright{text-align:center;font:700 1.2rem var(--hand);color:var(--ok)}
+[hidden]{display:none!important}
+.modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.modebar .ml{font:600 .85rem var(--mono);color:var(--mute)}
+.seg{font:600 .95rem var(--body);padding:8px 14px;border:1.5px solid var(--accent);border-radius:3px;background:var(--panel);color:var(--accent);cursor:pointer}
+.seg small{font-weight:400;opacity:.85}
+.seg.on{background:var(--accent);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--fg);color:#fff;padding:8px 16px;border-radius:4px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.copybox{position:fixed;inset:0;background:rgba(29,39,51,.45);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.copybox .cbin{background:var(--panel);border-radius:4px;padding:16px;max-width:640px;width:100%}
+.copybox textarea{width:100%;height:240px;font:.85rem var(--mono);margin:8px 0}
+.thead{flex-wrap:wrap}.thead #tRestart{margin-left:auto}.thead .btn{margin-left:0}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.totop{position:fixed;right:16px;bottom:16px;z-index:15;box-shadow:0 2px 8px rgba(29,39,51,.15)}
+.thead #tBack{margin-left:auto}.thead #tRestart{margin-left:0}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.arm{background:var(--bad);border-color:var(--bad);color:#fff}
+.tophead{font:700 1.4rem/1.2 var(--display);margin-top:26px;padding:10px 14px;background:var(--fg);color:#fff;border-radius:3px}
+.tophead small{font:400 1rem var(--hand);color:#cfe0f3;margin-left:10px}
+</style>
+
+<header class="intro wrap">
+  <div class="eyebrow">ET0743 5G and AIoT Applications</div>
+  <h1>MST Practice Quiz</h1>
+  <p class="lede">The 60-question practice MST, in its original order with its original options, followed by more questions for each chapter taken from your notes. Every answer has an explanation and the part of the notes it comes from. Where the notes don't settle an answer, or a question has two defensible options, the card says so. Press <b>Start quiz</b> to take it as a scored test, or scroll down to browse: click options, then <b>Check</b>, or switch on <b>Show all answers</b>.</p>
+  <div class="summary" id="summary"></div>
+</header>
+<div class="wrap modebar" id="modeBar" role="group" aria-label="Question set"><span class="ml">Question set:</span><button type="button" class="seg on" data-mode="all" aria-pressed="true">All 174 questions</button><button type="button" class="seg" data-mode="mst" aria-pressed="false">Only the 60 MST questions <small>(word for word from message.txt)</small></button></div>
+<section class="wrap startbox" id="startBox">
+  <h2>▶ Take it as a test</h2>
+  <p>One question at a time, scored, with a review of what you got wrong at the end.</p>
+  <div class="row2">
+    <label>Questions from<select id="tSet"><option value="mst">MST practice quiz (60)</option><option value="all">Everything (MST + extra)</option><option value="1">Chapter 1 only</option><option value="2">Chapter 2 only</option><option value="3">Chapter 3 only</option><option value="4">Chapter 4 only</option></select></label>
+    <label>How many<select id="tNum"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="0" selected>All of them</option></select></label>
+    <label class="chk"><input type="checkbox" id="tShuf"> Shuffle order</label>
+    <button class="btn go" type="button" id="tStart">Start quiz</button>
+  </div>
+  <p class="hint">Or scroll down to browse every question with its answer.</p>
+</section>
+<section class="wrap test" id="test" hidden>
+  <div class="thead"><span id="tProg"></span><span id="tScore"></span><button class="btn" type="button" id="tBack">← Back</button><button class="btn" type="button" id="tRestart">⟳ Restart test</button><button class="btn" type="button" id="tCopy">⧉ Copy</button><button class="btn" type="button" id="tQuit">Quit</button></div>
+  <div class="tbar"><i id="tFill"></i></div>
+  <div id="tBody"></div>
+</section>
+<div class="bar"><div class="wrap">
+  <label>Show<select id="fTop"><option value="">Everything</option><option value="0">MST practice quiz (60)</option></select></label>
+  <label>Chapter<select id="fCh"><option value="">All chapters</option></select></label>
+  <label>Type<select id="fType"><option value="">All</option><option value="mc">MCQ (one answer)</option><option value="maq">MAQ (select all)</option><option value="flag">Flagged</option></select></label>
+  <label>Order<select id="fOrd"><option value="">In order</option><option value="shuf">Shuffled</option></select></label>
+  <label>Search<input type="search" id="fSearch" placeholder="e.g. SMF, ReLU"></label>
+  <button class="btn" type="button" id="showAll" aria-pressed="false">Show all answers</button>
+  <button class="btn" type="button" id="resetAll">Restart all</button><button class="btn" type="button" id="refreshAll" title="Clear every answer, filter and the test, and go back to the top">⟳ Reset &amp; refresh</button><button class="btn" type="button" id="copyQs" title="Copy the questions currently shown">⧉ Copy questions</button>
+  <span class="count" id="count"></span>
+</div></div>
+<main class="wrap" id="list"></main>
+<button class="btn totop" type="button" id="toTop" hidden>↑ Back to top</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="copybox" id="copyBox" hidden><div class="cbin"><p><b>Copy didn't work automatically.</b> The text is selected: press Ctrl+C (or Cmd+C), then close.</p><textarea id="copyTxt" readonly></textarea><button class="btn" type="button" id="copyClose">Close</button></div></div>
+<script>
+"use strict";
+// The 60 MST practice questions in ORIGINAL order with ORIGINAL option order. k = index of the correct option. c = chapter. Q = "Qualcomm 5G course (not in your notes folder)".
+const CHAPTERS={1:"Overview of 5G and AIoT",2:"Fundamentals of 5G networking",3:"Fundamentals of AIoT",4:"5G and AIoT use cases"};
+const MST=[
+{c:3,q:"Why are labelled data sets necessary for supervised learning?",o:["To generate an inference function","To classify the observations","To predict a real continuous value","To train the models"],k:3,w:"Notes: “These labelled data sets are used to train the models.” The inference function is what the trained model produces; classification and regression are the two output types.",r:"Ch3 Supervised Learning"},
+{c:3,q:"What is the foundation of deep learning systems?",o:["Unsupervised learning","Machine learning algorithms","Supervised learning","Neural networks"],k:3,w:"Notes: “Neural networks are the foundation of deep learning systems.”",r:"Ch3 Types of AI"},
+{c:3,q:"What is the purpose of data transmission in the AIoT architecture?",o:["To gather massive volumes of data from the environment.","To process and analyze the gathered data.","To send the gathered data for additional processing.","To enable IoT devices to think and make decisions on their own."],k:2,w:"Stage 2 of 6: data is sent to a cloud platform or central server for further processing. (a) is Data Collection, (b) is Processing & Analysis, (d) is Decision Making.",r:"Ch3 3.2 AIoT architecture"},
+{c:1,q:"Why is AI important for the Internet of Things (IoT)?",o:["AI enables IoT devices to connect to each other.","AI enhances the data analytics skills of IoT.","AI provides security for IoT networks.","AI replaces the need for IoT-generated data."],k:1,w:"Notes: “The IoT benefits from AI's advanced data analytics capabilities.” Without AI, the IoT data pool can't reach its full potential.",r:"Ch1 What is AIoT"},
+{c:3,q:"Which layer of Edge-based AIoT is responsible for connecting the collection terminal layer to the gateway?",o:["Edge layer","Collection terminal layer","Field gateways","Connectivity layer"],k:3,w:"Edge-based AIoT has 3 layers: collection terminal → connectivity (the field gateways) → edge. Field gateways are what's inside the connectivity layer, not a layer name.",r:"Ch3 Edge-based AIoT"},
+{c:3,q:"How does AIoT technology contribute to research in oceanography and marine biology?",o:["By processing data on ocean temperature, salinity, and marine life distribution.","By tracking the movements of wildlife and evaluating conservation efforts.","By analysing biometric data collected from wearable devices.","By providing personalised nutrition recommendations based on users' eating habits."],k:0,w:"AUVs with IoT sensors gather temperature, salinity and marine-life data. The other options are the wildlife-conservation, sports and nutrition examples.",r:"Ch3 3.3 Examples"},
+{c:2,q:"What is the purpose of Network Functions Virtualization (NFV) in telecommunications networks?",o:["To execute network functions as software instances on commodity hardware.","To centralise administration/management and automation functions.","To lower latency and boost application performance by deploying computing, storage, and networking resources closer to end users and devices.","To minimise hardware dependency, enhance resource utilisation, and speed up service deployment."],k:3,w:"Notes: “NFV minimises hardware dependency, enhances resource utilisation, and speeds up service deployment BY executing network functions as software instances on commodity hardware.” (d) is the purpose; (a) is the method. (b) is O&M efficiency; (c) is edge cloud.",r:"Ch2 Core network",f:"Both (a) and (d) come from the same sentence. “Purpose” points to (d); (a) is how NFV achieves it. If your answer sheet marks (a), that's why."},
+{c:3,q:"What is the significance of guesses in AI?",o:["Guesses lead to accurate predictions","Guesses help improve machine learning algorithms","Guesses are the foundation of machine learning","Guesses are not relevant in machine learning"],k:2,w:"Notes: “The significance of guesses in AI is the reason machine learning (ML) has emerged as its foundation.” The quiz turns this into “guesses are the foundation”.",r:"Ch3 Key AI terms",f:"The notes' sentence is oddly worded (it really says ML is AI's foundation because guessing matters). (c) is the option that copies its wording."},
+{c:1,q:"What are three important characteristics of 5G networks?",o:["High network latency, low data throughput, and high battery usage.","High network latency, high data throughput, and low battery usage.","Minimal network latency, high data throughput, and low battery usage.","Minimal network latency, low data throughput, and high battery usage."],k:2,w:"Notes: “minimal network latency, high data throughput, and low battery usage.” Every 5G property is the ‘good’ direction.",r:"Ch1 Features of 5G"},
+{c:2,q:"How does Massive MIMO help to mitigate the disadvantages of high frequency propagation at millimeter wave bands?",o:["By increasing the number of antennas at the transmitter and receiver","By using beam steering and beam sweeping techniques","By offsetting the path loss with higher antenna gain","By covering a larger geographical area with narrower beams"],k:2,w:"mmWave suffers high path loss. Many antenna elements form narrow, high-gain beams, and that gain offsets the path loss. (a) and (b) describe parts of how, (c) is the mitigation itself; narrow beams cover LESS area, so (d) is wrong.",r:"Qualcomm 5G course",f:"Not in your notes folder (it's in the Qualcomm 5G course the notes link to). Answer based on standard 5G NR material."},
+{c:2,q:"What is the concept of Massive MIMO and how does it benefit 5G NR?",o:["Massive MIMO is a technique that uses a large number of antennas to increase user throughput and capacity in 5G NR.","Massive MIMO is a technique that mitigates the disadvantages of high frequency propagation at millimeter wave bands in 5G NR.","Massive MIMO is a technique that offsets path loss with higher antenna gain in 5G NR.","Massive MIMO is a technique that allows for narrower beams with higher gain in 5G NR."],k:0,w:"Concept = many antennas (dozens to hundreds) at the base station; benefit = higher spectral efficiency, throughput and capacity. The others are mmWave side-effects, not the concept.",r:"Ch2 RAT (MIMO)"},
+{c:1,q:"What is the shift in delivering services in the transition to 5G networks?",o:["From customised and adaptable experiences to static topology","From connected services to specialised and value-added services","From conventional phones to industrial equipment","From dedicated hardware to on-demand resources"],k:1,w:"Notes (Procedures → Services): “Delivering just connected services is giving way to delivering more specialised and value-added services.” (d) mixes two other shifts (static → on-demand, dedicated → orchestrated).",r:"Ch1 5G vs 4G capabilities"},
+{c:3,q:"What conclusion can be drawn about the advantages of edge devices in terms of text-to-speech and speech-to-text conversions?",o:["Edge devices have no advantages in text-to-speech and speech-to-text conversions.","Edge devices provide low latency and offline functionality.","The text does not provide any information about the advantages of edge devices in text-to-speech and speech-to-text conversions.","Edge devices increase reliability in text-to-speech and speech-to-text conversions."],k:1,w:"The two benefits listed under TTS/STT: low latency and offline functionality.",r:"Ch3 Edge device examples"},
+{c:2,q:"Which component of the 5G architecture does the UPF work in tandem with to create and oversee data sessions?",o:["Next-Generation NodeB (gNB)","Session Management Function (SMF)","Packet Data Network Gateway (PDN GW)","User equipment and external networks"],k:1,w:"UPF “works in tandem with the SMF to create and oversee data sessions.” It works with the gNB for routing/QoS and the PDN GW for external connectivity.",r:"Ch2 UPF"},
+{c:3,q:"What is the main purpose of reinforcement learning?",o:["To maximize overall reward in uncertain environments.","To simulate scenarios like brakes and crashes.","To train agents in gaming situations.","To create autonomous driving algorithms."],k:0,w:"“Maximising the overall reward is the agent's objective.” The others are examples from the same paragraph.",r:"Ch3 Reinforcement Learning"},
+{c:1,q:"What is the purpose of network slicing in 5G networks?",o:["To increase network reliability and provide greater network control.","To bring services closer to the core network and achieve high bandwidth.","To enable dynamic resource allocation and flexible subscription models for users.","To create virtual slices on the same infrastructure to provide different services with specific quality of service requirements."],k:3,w:"Slicing splits one physical network into many virtual networks, each with its own performance (QoS).",r:"Ch1 Network slicing · Ch2 SOC"},
+{c:2,q:"What are the three key technologies that enable 5G?",o:["Network functions virtualization (NFV), software-defined networking (SDN), and mobile edge computing (MEC).","Network slicing, rapid innovation, and centralized management.","Decoupling software from hardware, achieving high bandwidth, and providing real-time insight into radio network performance.","Dynamic resource allocation, flexible subscription models, and efficient resource utilization."],k:0,w:"NFV + SDN + MEC (edge cloud). The other options are benefits, not technologies.",r:"Ch2 Core network · Ch4 5G infrastructure"},
+{c:2,q:"What is the main advantage of the virtualisation and internet-based delivery of resources in an all-cloud network architecture?",o:["Increased scalability and flexibility","Enhanced security and privacy","Improved data transmission speed","Reduced network latency"],k:0,w:"Notes: “Scalability and flexibility are achieved through the virtualisation and internet-based delivery of resources as services.”",r:"Ch2 SOC"},
+{c:2,q:"What is one advantage of 5G over previous generations of cellular network technology?",o:["It uses a single carrier frequency.","It does not use MIMO.","It cannot use Dynamic Spectrum Sharing (DSS).","It can use millimeter waves (mmWaves) where much more spectrum is available."],k:3,w:"Notes: “5G can also use higher frequencies known as millimetre waves where much more spectrum is available.” The others are false (5G uses multiple carriers, MIMO and DSS).",r:"Ch2 RAT"},
+{c:1,q:"Which organisation manages the frequency allocation and assignment for commercial and government spectrum usage in Singapore?",o:["The IMDA regulations","The Infocomm Media Development Authority","The Next Generation Mobile Networks Alliance","The Ministry of Communications and Information"],k:1,w:"IMDA (a statutory board under MCI) manages spectrum “per IMDA regulations”. (a) is the rules, not the organisation; MCI is the parent ministry.",r:"Ch1 What is 5G"},
+{c:3,q:"What is the significance of the ReLU operation in a CNN?",o:["It helps in extracting features from the input image while preserving the spatial relationship between pixels.","It classifies the input image into various classes based on the training dataset.","It reduces the dimensionality of each feature map through spatial pooling.","It allows the network to use fewer parameters."],k:0,w:"By the notes, ReLU introduces NON-LINEARITY after convolution, because most real data is non-linear. None of the four options says that. (a) describes convolution (ReLU is applied straight after it, in the feature-extraction stage), (b) is the fully connected layer, (c) is pooling.",r:"Ch3 CNN",f:"Flawed question: no option matches the notes' definition of ReLU. (a) is the closest (same feature-extraction stage). Check what your answer sheet marked. Learn the real answer: ReLU = non-linearity."},
+{c:2,q:"How does TDD operation in NR differ from other systems?",o:["TDD operation in NR allows for dynamic uplink and downlink traffic.","TDD operation in NR uses self-contained slots for control transmissions.","TDD operation in NR offers better spectral utilization compared to LTE.","TDD operation in NR supports low latency communication with mini-slots."],k:0,w:"LTE TDD uses fixed uplink/downlink patterns; NR TDD can change the UL/DL split dynamically to follow traffic.",r:"Qualcomm 5G course",f:"Not in your notes folder; answer based on the Qualcomm course content. Self-contained slots and mini-slots are also NR features, so this is a lower-confidence key: check your answer sheet."},
+{c:2,q:"What is the purpose of blank slots in 5G NR waveforms?",o:["To allow for future enhancements and forward compatibility.","To protect control transmissions from neighboring cells.","To send latency-critical data using a few symbols from a slot.","To offer flexibility and different slot formats."],k:0,w:"Blank (reserved) slots leave room for features added in later releases without breaking older devices: forward compatibility. (c) describes mini-slots.",r:"Qualcomm 5G course",f:"Not in your notes folder; from the Qualcomm 5G course."},
+{c:2,q:"How does the SOC network architecture support a diverse range of services with different needs?",o:["By supporting legacy technologies including LTE and Wi-Fi","By providing deep packet inspection capabilities","By implementing network slicing","By using a service-based architecture and adaptable design principles"],k:3,w:"Notes' summary: the SOC supports “a diverse range of services with different needs. Its design principles ensure that it can adapt.” Slicing is one feature; the whole answer is SBA + adaptable design.",r:"Ch2 SOC",f:"Network slicing (c) is also a SOC feature for different services. (d) matches the notes' closing sentence word for word."},
+{c:2,q:"What are some examples of radio access technologies mentioned in the text?",o:["Bluetooth, Wi-Fi, and 4G/LTE","Network Routers and Natural Resources","Ultra Wideband (UWB) and Noise Reduction","6 GHz frequency bands and below, and 20 - 60 GHz"],k:0,w:"“Other kinds of radio access technologies include Bluetooth, Wi-Fi and 4G/LTE.” (d) is FR1/FR2, which are frequency ranges.",r:"Ch2 Spectrum"},
+{c:2,q:"How does the use of radio access technologies in 5G contribute to the development of virtual and augmented reality applications?",o:["By reducing latency and providing quicker data rates","By enhancing signal coverage and quality","By distributing spectrum resources between 5G and 4G LTE networks","By mitigating the effects of multipath interference"],k:0,w:"5G RATs give “higher capacity, reduced latency, and quicker data rates”, opening the door to VR/AR. (b) is beamforming, (c) is DSS, (d) is OFDM.",r:"Ch2 RAT"},
+{c:3,q:"How do generative image models create new images?",o:["By predicting the probability distribution of the next word","By learning the structure and features of existing images","By training on large-scale textual data such as news, articles, books, or web material","By utilizing an attention mechanism to comprehend Word Embeddings"],k:1,w:"Image models (Computer Vision) learn the structure and features of existing images. All other options describe language models (LLMs).",r:"Ch3 Generative AI"},
+{c:3,q:"Which type of AI has the potential to understand human emotions?",o:["Limited Memory AI","Theory of Mind AI","Reactive Machines AI","Self-aware AI"],k:1,w:"Theory of Mind AI recognises needs, emotions, beliefs and thought processes of entities it interacts with.",r:"Ch3 Road map of AI",f:"Self-aware AI is also described as able to perceive emotions, but it's purely theoretical; Theory of Mind is the type defined by understanding others' emotions."},
+{c:2,q:"Which part of the 5G network architecture handles session management and mobility management?",o:["User Equipment (UE)","Radio Access Network (RAN)","Core Network (CN)","Data Network (DN)"],k:2,w:"The 4 parts: UE (devices), RAN (radio tasks), CN (session & mobility management), DN (internet).",r:"Ch2 Architecture"},
+{c:3,q:"What is the relationship between deep learning and neural networks?",o:["Neural networks are a subset of deep learning","Deep learning uses neural networks as its foundation","Deep learning and neural networks are unrelated","Deep learning is a subset of neural networks"],k:1,w:"Neural networks are the foundation/backbone of deep learning (multi-layered neural networks).",r:"Ch3"},
+{c:3,q:"In what way can edge devices facilitate real-time decision-making?",o:["By monitoring physiological parameters continuously","By handling data locally and reducing latency","By providing immediate alerts for emergency situations","By analyzing sound patterns in real time"],k:1,w:"“Edge devices … reducing latency by handling data locally … facilitating real-time decision-making.” The others are specific application examples.",r:"Ch3 Edge device examples"},
+{c:3,q:"How does edge computing impact the load on cloud infrastructure and central servers?",o:["Edge computing increases the load on cloud infrastructure and central servers","Edge computing moderates the load on cloud infrastructure and central servers","Edge computing lightens the load on cloud infrastructure and central servers","Edge computing has no impact on the load on cloud infrastructure and central servers"],k:2,w:"“Edge computing lightens the load on cloud infrastructure and central servers.” Watch the near-synonym trap (moderates).",r:"Ch3 end"},
+{c:2,q:"Which function does the Session Management Function (SMF) collaborate with to handle authentication and subscription data?",o:["Access and Mobility Management Function (AMF)","Unified Data Management (UDM)","Policy Control Function (PCF)","User Plane Function (UPF)"],k:1,w:"“In order to handle authentication and subscription data, the SMF collaborates with the UDM.” AMF = connectivity, PCF = policy/charging, UPF = packet forwarding.",r:"Ch2 SMF"},
+{c:2,q:"Which technologies are utilized in the 5G core network upgrade?",o:["Network slicing, mobile edge computing, and software-defined networking","Network function virtualization, software-defined networking, and network slicing","Software-defined networking, mobile edge computing, and dual connectivity","Network function virtualization, mobile edge computing, and network slicing"],k:1,w:"The service-oriented core is built on SDN (programmability), NFV (cloud-native functions) and network slicing.",r:"Ch2 SOC · Qualcomm",f:"The exact phrase “core network upgrade” is from the Qualcomm course, not your notes. Lower-confidence key: (d) is also plausible. Check your answer sheet."},
+{c:2,q:"What is the aim of upgrading the 5G core network?",o:["To provide configurable end-to-end connectivity for different services","To reduce latency through mobile edge computing","To improve cost and energy efficiency","To optimize performance"],k:0,w:"The upgraded core lets operators configure end-to-end connectivity (slices) for each kind of service.",r:"Qualcomm 5G course",f:"Not in your notes folder; lower-confidence key."},
+{c:3,q:"What is the stage in which a machine learning model is trained on a dataset to learn patterns and relationships between features and labels?",o:["Identifying the problem","Model Selection","Training the Model","Data Preparation"],k:2,w:"That's the definition of the Training stage of the ML cycle.",r:"Ch3 ML cycle"},
+{c:1,q:"Which technology aims to address the limitations of 4G networks?",o:["5G","Bluetooth","3G","Wi-Fi"],k:0,w:"“There are still certain limits [of 4G] that 5G aims to address”: capacity, connection density, latency.",r:"Ch1 Limitations of 4G"},
+{c:2,q:"What does the AMF do in order to provide tailored services and effective network usage?",o:["It interacts with the Next-Generation NodeB (gNB) to establish user connections.","It securely authenticates and authorizes users in conjunction with the AUSF.","It obtains and manages subscriber data in conjunction with the UDM function.","It works in tandem with the SMF to configure and oversee data sessions."],k:2,w:"Tailored services need the subscriber's profile: the AMF retrieves subscription data from the UDM.",r:"Ch2 AMF",f:"All four are true AMF interactions. “Tailored services” points to subscriber data (UDM). Lower-confidence key."},
+{c:1,q:"What are the two technologies that enable network slicing?",o:["Massive machine type communication (mMTC) and enhanced mobile broadband (eMBB)","Software-defined networking (SDN) and network functions virtualisation (NFV)","Telecommunications industry and healthcare","Ultra-reliable low-latency communication (URLLC) and manufacturing"],k:1,w:"“Through the use of SDN and NFV technologies, network slicing enables operators to divide a single physical network…”",r:"Ch1 Network slicing"},
+{c:1,q:"What happens to machine learning algorithms as they are exposed to more data?",o:["They rely less on data for decision making.","They lose the ability to recognize patterns.","They become less proficient over time.","They anticipate outcomes more accurately."],k:3,w:"“As ML algorithms are exposed to more data, they get more proficient over time … anticipate outcomes.”",r:"Ch1 AI & ML"},
+{c:2,q:"What is the purpose of the standalone (SA) mode in 5G networks?",o:["To connect to both LTE and 5G radio access networks","To provide higher throughput and peak data rates","To enable new services and network slicing","To connect only to the 5G network for both control and data"],k:3,w:"SA = 5G radio + 5G core only, for control and data. (a) describes NSA.",r:"Qualcomm 5G course · Ch1 (SA/NSA)",f:"SA is what makes slicing possible, so (c) is a consequence; the defining purpose is (d)."},
+{c:2,q:"In the non-standalone (NSA) mode, which network provides control and data?",o:["Both LTE and 5G radio access networks","5G core network","5G radio access network","LTE network"],k:3,w:"NSA is anchored on LTE (based on LTE-Advanced Pro): the LTE network carries control and data, with 5G NR added as an extra data booster.",r:"Qualcomm 5G course · Ch1",f:"Lower-confidence key: some sources phrase NSA as “LTE for control, both for data”, which leads to (a). Check your answer sheet."},
+{c:1,q:"What is one benefit of the improved mobile broadband introduced by 5G?",o:["Availability of applications like Artificial Intelligence (A.I.), Augmented Reality / Virtual Reality (AR/VR), and Internet of Things (IoT)","Faster and more reliable internet connection on mobile devices","Increased network security and privacy","The ability for devices to establish a 5G network connection"],k:1,w:"eMBB “essentially delivers faster and better mobile connectivity”.",r:"Ch1 eMBB",f:"(a) is in the same paragraph of the notes, listed separately from improved broadband. Lower-confidence key."},
+{c:3,q:"What types of hardware are included in the device layer of a cloud-based AIoT system?",o:["Automobiles and production equipment","Controllers and sensors","Embedded devices and tags","Mobile applications and web portals"],k:0,w:"Device layer = automobiles, production equipment, embedded devices, tags, beacons, sensors, health gear. (b) is the connectivity layer's wording; (d) is the user communication layer.",r:"Ch3 Cloud-based AIoT",f:"(c) “Embedded devices and tags” is ALSO in the notes' device-layer list, so the question has two correct options. (a) is listed first."},
+{c:1,q:"Which statement accurately describes the relationship between 4G and 5G technology?",o:["5G technology was introduced in the early 2010s, while 4G networks remained popular for many years.","4G technology enabled carriers to provide customers with more reasonably priced mobile broadband options.","4G technology was developed in response to the shortcomings of 5G networks.","The arrival of 5G technology led to a decline in demand for 4G services."],k:1,w:"Notes: 4G's capacity and speed “enabled carriers to provide customers with more reasonably priced mobile broadband options.” (a) swaps 4G/3G.",r:"Ch1 Road map"},
+{c:1,q:"What are businesses doing to gain a competitive advantage?",o:["Businesses are utilising data and analytics to gain a competitive advantage.","Businesses are not utilizing data and analytics.","Businesses are only using AI for generating insights.","Businesses are relying solely on human decision-making processes."],k:0,w:"“Businesses of all kinds … have already started utilising data and analytics to gain a competitive advantage.”",r:"Ch1 · Ch3"},
+{c:1,q:"Which key area of 5G covers the types of connections needed by IoT device-heavy environments like smart cities?",o:["Massive Machine Type Communications (mMTC)","Ultra Reliable and Low Latency Communication (URLLC)","Non-Standalone (NSA)","Enhanced Mobile Broadband (eMBB)"],k:0,w:"mMTC = moderate bandwidth, very high device density (smart cities). URLLC = self-driving cars. eMBB = faster mobile broadband.",r:"Ch1 5G key areas"},
+{c:3,q:"How are signals represented in Artificial Neural Networks (ANNs)?",o:["As messages sent by each edge.","As statistical functions used to compute them.","As numbers that can be processed by neurons.","As layers of interconnected nodes called neurons."],k:2,w:"“Signals are numbers, and statistical functions are used to compute them.”",r:"Ch3 ANNs"},
+{c:2,q:"What are the different frequency bands used in 5G and their respective purposes?",o:["Low bands for extreme bandwidth and data rates, mid-bands for longer range and mobile broadband, high bands for enhanced mobile broadband and mission-critical operations.","Low bands for longer range and mobile broadband, mid-bands for enhanced mobile broadband and mission-critical operations, high bands for extreme bandwidth and data rates.","Low bands for longer range and mobile broadband, mid-bands for extreme bandwidth and data rates, high bands for enhanced mobile broadband and mission-critical operations.","Low bands for enhanced mobile broadband and mission-critical operations, mid-bands for longer range and mobile broadband, high bands for extreme bandwidth and data rates."],k:1,w:"Low = reach (wide coverage); mid = balance (eMBB, mission-critical); high/mmWave = raw bandwidth. Rule: higher frequency → more bandwidth, less range.",r:"Ch1 5G summary · Qualcomm"},
+{c:2,q:"How have the technologies discussed below evolved? Choose the correct statement. (N.B. “they” here means the technologies)",o:["They have evolved from LTE-Advanced and have been incorporated into 5G.","They have evolved from LTE-Advanced and have been replaced by 5G.","They have evolved independently from LTE-Advanced and have been incorporated into 5G.","They have evolved independently from LTE-Advanced and have replaced 5G."],k:2,w:"The RATs (OFDM, MIMO, beamforming, DSS, mmWave) have their own origins (wired networks, Wi-Fi 802.11n, radar, satellite/military) and were then built into 5G.",r:"Ch2 RAT evolution",f:"Depends on the passage shown in your quiz (“discussed below”), which isn't in the txt. Based on the notes' origins table, (c). Lower-confidence key."},
+{c:2,q:"What is the purpose of DSS (Dynamic Spectrum Sharing) in 5G?",o:["To improve coverage, capacity, and user experience by optimizing beamforming","To enable multi-gigabit data rates and support new applications including ultra-fast wireless broadband and fixed wireless access","To facilitate a seamless transition to 5G while optimizing network capacity and spectral efficiency","To use spectrum resources effectively in networks with diverse wireless technologies"],k:2,w:"DSS lets 5G NR and 4G LTE share one carrier, giving a smooth migration. (a) is beamforming, (b) is mmWave, (d) is DSS's general origin.",r:"Ch2 RAT (DSS)"},
+{c:3,q:"Why is it important to have seamless platform and device interoperability in AIoT implementation?",o:["To enhance user experiences with IoT devices","To improve system security in IoT networks","To ensure efficient communication between different AIoT components","To predict equipment breakdowns and optimize production processes"],k:2,w:"Interoperability = different devices/platforms can talk to each other efficiently. The other options are separate AIoT benefits.",r:"Ch3 3.2"},
+{c:3,q:"What is the purpose of edge servers in the cloud computing system?",o:["To collect and pre-process data from sensors and other devices before sending it to the cloud.","To manage and direct the flow of data traffic within the cloud network.","To provide a user interface for accessing cloud-based resources.","To provide processing power and storage capacity for cloud-based applications."],k:0,w:"Edge = near the data source: initial processing before the cloud.",r:"Ch1 Edge · Ch4 AIoT infrastructure"},
+{c:1,q:"What is the main advantage of Edge Computing?",o:["Replication of fragments of information across distributed networks","Faster data analysis and computing","Duplication of system functionality","Reduced communication bandwidth between sensors and servers"],k:1,w:"Fast data analysis, computing and actions (e.g. autonomous vehicles can't wait for the cloud). (a) and (c) are the listed DISadvantages.",r:"Ch1 Edge Computing",f:"(d) is also in the notes' advantages list, so two options are true. (b) is the one usually treated as ‘main’."},
+{c:3,q:"In unsupervised machine learning, what is the purpose of association mining?",o:["To discover unusual data points in a data set","To learn patterns from unlabeled data","To identify sets of items that frequently occur together in a data set","To predict future outcomes based on labeled data"],k:2,w:"“People who buy X also buy Y.” (a) is anomaly detection, (b) is unsupervised learning in general, (d) is supervised.",r:"Ch3 Unsupervised"},
+{c:1,q:"What is one disadvantage of millimetre waves in 5G?",o:["Lower latency","Extremely fast speeds","Shorter range","Demand more infrastructure"],k:2,w:"“Millimetre waves have a shorter range and demand more infrastructure, [but] allow for extremely fast speeds.”",r:"Ch1 5G summary",f:"(d) is also a disadvantage in the same sentence, so two options are correct. Shorter range is the root cause of needing more infrastructure."},
+{c:1,q:"Which is not an example of a cloud computing service?",o:["Microsoft Azure","Google Drive","Windows Explorer","AWS (Amazon Web Services)"],k:2,w:"Windows Explorer is a local file manager. Azure and AWS are cloud platforms (the notes' “Cloud” C); Google Drive is cloud storage.",r:"Ch1 6 C's of IoT"},
+{c:3,q:"What inference can be made about the impact of generative AI on product design?",o:["Generative AI reduces the time and effort necessary for programming automated systems.","Generative AI automates the synthesis of maintenance instructions.","Generative AI integrates robotics for task automation in shopfloor automation.","Generative AI allows engineers to investigate a wide range of design options."],k:3,w:"Product design → exploring many design options. (a) automation engineering, (b) maintenance, (c) shopfloor automation.",r:"Ch3 Generative AI in manufacturing"},
+{c:1,q:"How does the combination of 5G and AIoT enable businesses to make choices more quickly and intelligently?",o:["By enabling real-time control and monitoring of supply chains, logistics networks, and manufacturing processes","By providing unmatched experiences with fast data speeds and seamless communication","By allowing seamless communication between sensors and devices and continuous asset monitoring","By facilitating real-time data processing and analysis with high-speed connectivity and sophisticated data analytics capabilities"],k:3,w:"Data services paragraph: real-time processing + analysis from 5G's connectivity and AIoT's analytics “enable businesses to make choices more quickly and intelligently.” (a) industrial automation, (b) AR/VR, (c) asset management.",r:"Ch1 1.1"},
+{c:1,q:"What are two benefits of the convergence of 5G and AIoT?",o:["Faster data speeds and seamless communication","Next-generation user interfaces and experiences","Improved asset management and increased productivity","Real-time control and monitoring of supply chains"],k:2,w:"Asset management (reduces cost, improves efficiency) and process improvements (raising productivity) are two named benefits. (a) is how AR/VR flourishes, not a benefit pair.",r:"Ch1 1.1",f:"Loosely worded: every option is mentioned in section 1.1. (c) is the only one that names two distinct benefits."}
+];
+
+// Extra questions from the ET0743 notes. o = correct option(s) FIRST (n of them); options are shuffled on the page.
+const EXTRA=[
+// ===== Chapter 1 =====
+{c:1,y:"mc",q:"Which body gave 5G its official designation “IMT-2020”?",o:["ITU-R","3GPP","IMDA","NGMN"],w:"ITU-R authorised 5G research at WRC (Oct 2015) and named it IMT-2020. 3GPP writes the technical standards to meet ITU-R's requirements.",r:"Ch1 5G key areas"},
+{c:1,y:"mc",q:"Which organisation creates and maintains the technical standards (protocols and specifications) for 5G?",o:["3GPP","ITU-R","IMDA","FAI"],w:"3GPP = standards (GSM → LTE → 5G). ITU-R sets the requirements 3GPP must meet.",r:"Ch1"},
+{c:1,y:"mc",q:"5G is defined as the fifth generation of mobile networking from which 3GPP release onwards?",o:["Release 15","Release 8","Release 16","Release 20"],w:"Rel-15 (June 2018) contains eMBB with NSA and SA. Rel-16 adds mMTC/URLLC.",r:"Ch1"},
+{c:1,y:"mc",q:"Which 5G key area is the FIRST phase of 5G?",o:["eMBB","mMTC","URLLC","NSA"],w:"eMBB came first (Rel-15). mMTC and URLLC are the second phase (Rel-16).",r:"Ch1"},
+{c:1,y:"mc",q:"Self-driving cars mainly need which 5G key area?",o:["URLLC","mMTC","eMBB","DSS"],w:"Reliability and low latency.",r:"Ch1"},
+{c:1,y:"maq",q:"Which are the three key areas (use cases) of IMT-2020/5G? Select all that apply.",o:["eMBB","mMTC","URLLC","NFV","MEC"],n:3,w:"NFV and MEC are enabling technologies, not use cases.",r:"Ch1"},
+{c:1,y:"mc",q:"Which generation introduced digital voice and SMS?",o:["2G (1990s)","1G (1980s)","3G (2000s)","4G (2010s)"],w:"1G = analogue voice; 2G = digital voice + SMS (Nokia first); 3G = mobile internet; 4G = fast data, fully IP.",r:"Ch1 Road map"},
+{c:1,y:"mc",q:"The first 3G network was launched in 2001 by:",o:["NTT DoCoMo in Japan","Nokia in Finland","Apple in the US","Samsung in Korea"],w:"NTT DoCoMo, Japan, 2001.",r:"Ch1"},
+{c:1,y:"mc",q:"When was 5G developed, and when was it targeted for implementation?",o:["Developed 2015, implemented by 2020","Developed 2010, implemented by 2015","Developed 2018, implemented by 2025","Developed 2001, implemented by 2010"],w:"First commercial launches: US, China, South Korea.",r:"Ch1"},
+{c:1,y:"mc",q:"Theoretical maximum speed of 5G per the notes:",o:["20 Gbps","1 Gbps","100 Mbps","384 kbps"],w:"20 Gbps theoretical vs 1 Gbps for 4G. (The download table uses 1–10 Gbps.)",r:"Ch1 5G summary"},
+{c:1,y:"mc",q:"5G latency per the notes is about:",o:["1 ms","50 ms","5–10 ms","100 ms"],w:"4G ≈ 50 ms, 4G+ ≈ 5–10 ms, 5G ≈ 1 ms.",r:"Ch1 Low latency"},
+{c:1,y:"mc",q:"5G connection density per the notes:",o:["1 million connections per km²","10 thousand per km²","100 per km²","1 billion per km²"],w:"4G ≈ 10K/km² → 5G ≈ 1M/km² (100×).",r:"Ch1 5G vs 4G"},
+{c:1,y:"mc",q:"Maximum mobility supported by 5G per the notes:",o:["500 km/h (high-speed rail)","350 km/h","100 km/h","1,000 km/h"],w:"4G: 350 km/h; 5G: 500 km/h.",r:"Ch1"},
+{c:1,y:"mc",q:"5G is often called:",o:["The network of networks","The internet of things","The last mile","The cloud of clouds"],w:"Because it unites many existing standards across technologies and industries.",r:"Ch1 Benefits"},
+{c:1,y:"maq",q:"Which are limitations of 4G that 5G aims to address? Select all that apply.",o:["Limited capacity","Limited connection density","Latency not reliable for rapid responses","Too much spectrum available"],n:3,w:"Stadium example: too many users, slow or lost connection.",r:"Ch1 Limitations of 4G"},
+{c:1,y:"mc",q:"Which frequency band offers a BALANCE between coverage and capacity?",o:["Mid-band (~3.5 GHz)","Low band (<2.6 GHz)","High band (26/28 GHz mmWave)","FR3"],w:"Low = coverage, high = ultra-high bandwidth, mid = balance.",r:"Ch1 5G summary"},
+{c:1,y:"mc",q:"mmWave frequencies span roughly:",o:["24 to 100 GHz (or higher)","Below 1 GHz","1 to 6 GHz","100 kHz to 1 MHz"],w:"Low/mid bands are below 6 GHz.",r:"Ch1"},
+{c:1,y:"maq",q:"Which are DISadvantages of edge computing in the notes? Select all that apply.",o:["Creates duplication of system functionality","Replicates fragments of information across distributed networks (more redundancy)","Reduced bandwidth between sensors and servers","Faster access to data"],n:2,w:"(c) and (d) are advantages.",r:"Ch1 Edge"},
+{c:1,y:"mc",q:"In edge computing, “edge” means:",o:["The part of the infrastructure near the sources of data","The outermost satellite","The cloud data centre","The billing system"],w:"Processing at the edge = near the devices/sensors.",r:"Ch1 Edge"},
+{c:1,y:"mc",q:"Order the 6 C's of IoT:",o:["Collect → Communicate → Connect → Cloud → Comprehend → Create","Connect → Collect → Cloud → Create → Communicate → Comprehend","Cloud → Collect → Connect → Comprehend → Communicate → Create","Create → Comprehend → Cloud → Connect → Communicate → Collect"],w:"Sense it, send it, network it, store it, analyse it, make value from it.",r:"Ch1 6 C's"},
+{c:1,y:"mc",q:"In the 6 C's, MATLAB on ThingSpeak or Power BI belong to:",o:["Comprehend","Create","Cloud","Collect"],w:"Comprehend = data analytics.",r:"Ch1 6 C's"},
+{c:1,y:"mc",q:"Who coined the term “Internet of Things” in 1999?",o:["Kevin Ashton","John Romkey","Alan Turing","Marvin Minsky"],w:"Ashton (Auto-ID) linked RFID and the Internet. Romkey made the first IoT toaster (1990).",r:"Ch1 IoT story"},
+{c:1,y:"mc",q:"An early IoT device from 1982 was:",o:["A connected Coke machine at Carnegie Mellon","An internet toaster","The Trojan Room coffee pot webcam","A smart fridge"],w:"Toaster 1990, coffee pot 1993.",r:"Ch1"},
+{c:1,y:"mc",q:"AIoT is best defined as:",o:["The Internet of Things with embedded Artificial Intelligence","AI without any data","IoT without connectivity","A 5G frequency band"],w:"AI turns IoT devices from passive sensors into data-learning machines.",r:"Ch1 What is AIoT"},
+{c:1,y:"mc",q:"Machine learning vs AI:",o:["ML is a branch of AI that learns from data without explicit programming","AI is a branch of ML","They are unrelated","ML is a type of 5G"],w:"AI = the overarching goal; ML = a technique for it.",r:"Ch1"},
+{c:1,y:"mc",q:"Which shift reflects 5G replacing dedicated hardware for each network function with software?",o:["Dedicated network → Network Function Virtualization","Phones → Things","Procedures → Services","Single network → Network slice"],w:"NFV lets operators move away from dedicated hardware per function.",r:"Ch1 5G vs 4G"},
+// ===== Chapter 2 =====
+{c:2,y:"maq",q:"Which are the four main parts of the 5G network architecture? Select all that apply.",o:["User Equipment (UE)","Radio Access Network (RAN)","Core Network (CN)","Data Network (DN)","Unified Data Repository"],n:4,w:"UE → RAN → CN → DN.",r:"Ch2"},
+{c:2,y:"mc",q:"The gNodeB is split into which two units?",o:["Central Unit (CU) and Distributed Unit (DU)","AMF and SMF","UPF and PCF","Uplink and Downlink units"],w:"CU = higher-level/control plane (can be in the cloud); DU = lower-level RF and data plane. They talk via fronthaul.",r:"Ch2 gNodeB"},
+{c:2,y:"mc",q:"Which gNodeB unit handles lower-level RF processing and data plane processing?",o:["DU","CU","AMF","UDM"],w:"DU = lower level; CU = higher level and control-plane signalling.",r:"Ch2"},
+{c:2,y:"mc",q:"Which function manages registration, reachability and mobility of the UE?",o:["AMF","SMF","UPF","AF"],w:"Access and Mobility Management Function.",r:"Ch2 AMF"},
+{c:2,y:"mc",q:"Which function handles session establishment/modification/release and IP address allocation?",o:["SMF","AMF","AUSF","PCF"],w:"Session Management Function.",r:"Ch2 SMF"},
+{c:2,y:"mc",q:"Which function does packet forwarding and routing, and connects to the Data Network?",o:["UPF","SMF","UDM","AF"],w:"User Plane Function = moves the user's data.",r:"Ch2 UPF"},
+{c:2,y:"mc",q:"Which function authenticates UEs and helps generate security keys?",o:["AUSF","UDM","PCF","NSSF"],w:"Authentication Server Function; it gets credentials from the UDM.",r:"Ch2 AUSF"},
+{c:2,y:"mc",q:"Which function centrally manages user data such as access authorisation, registration and data-network profiles?",o:["UDM","AUSF","AF","UPF"],w:"Unified Data Management.",r:"Ch2 UDM"},
+{c:2,y:"mc",q:"Which function makes policy control decisions (QoS, charging rules)?",o:["PCF","AF","SMF","AMF"],w:"Policy Control Function.",r:"Ch2 PCF"},
+{c:2,y:"mc",q:"Which function is the gateway between the application layer and the 5G network, talking to the PCF?",o:["AF","AUSF","UDM","DU"],w:"Application Function.",r:"Ch2 AF"},
+{c:2,y:"mc",q:"Authentication flow: the AMF sends the request to the AUSF, which checks credentials obtained from:",o:["UDM","UPF","PCF","gNodeB"],w:"AMF → AUSF ↔ UDM → response back to AMF.",r:"Ch2 AUSF"},
+{c:2,y:"mc",q:"NR in “5G NR” stands for:",o:["New Radio","Network Router","Non-Real-time","Next Release"],w:"New Radio air interface.",r:"Ch2 Spectrum"},
+{c:2,y:"mc",q:"Frequency Range 2 (FR2) is:",o:["mmWave bands (the notes say 20–60 GHz)","6 GHz and below","Below 1 GHz only","Wi-Fi bands"],w:"FR1 = ≤ 6 GHz; FR2 = mmWave, enabling 5G Ultra Wideband.",r:"Ch2"},
+{c:2,y:"mc",q:"Which RAT sends data on many subcarriers at once and helps against multipath interference?",o:["OFDM","DSS","Beamforming","mmWave"],w:"Orthogonal Frequency Division Multiplexing.",r:"Ch2 RAT"},
+{c:2,y:"mc",q:"Which RAT focuses radio waves into narrow beams toward a specific device?",o:["Beamforming","OFDM","DSS","NFV"],w:"Works on both uplink and downlink.",r:"Ch2 RAT"},
+{c:2,y:"mc",q:"Uplink means:",o:["Data from the user device to the base station","Data from the base station to the user device","Data between two base stations","Data inside the core"],w:"Downlink is the reverse.",r:"Ch2 Beamforming"},
+{c:2,y:"mc",q:"Which RAT lets LTE and NR share the same carrier?",o:["DSS","Massive MIMO","OFDM","mmWave"],w:"Dynamic Spectrum Sharing: a migration path from LTE to NR.",r:"Ch2"},
+{c:2,y:"mc",q:"mmWave's main weakness:",o:["Limited coverage, easily blocked by buildings and foliage","Too little bandwidth","Too long range","Can't be used in cities"],w:"Huge bandwidth but attenuates easily, so it's deployed in dense urban spots.",r:"Ch2 mmWave"},
+{c:2,y:"mc",q:"Where did beamforming originate?",o:["Radar and satellite communication","Wired telephone networks","Wi-Fi 802.11n","LTE"],w:"OFDM: wired → LTE/WiMAX; MIMO: Wi-Fi 802.11n; mmWave: satellite/military.",r:"Ch2 RAT evolution"},
+{c:2,y:"mc",q:"Where did MIMO originate?",o:["Wireless products like IEEE 802.11n (Wi-Fi)","Radar","Military satellites","Wired DSL"],w:"To exploit spatial diversity.",r:"Ch2"},
+{c:2,y:"maq",q:"Which advanced OFDM variants are proposed for 5G? Select all that apply.",o:["Universal Filtered Multicarrier (UFMC)","Filtered OFDM (f-OFDM)","FM radio","AM radio"],n:2,w:"UFMC and f-OFDM.",r:"Ch2"},
+{c:2,y:"mc",q:"SDN works by:",o:["Separating the control plane from the data plane and centralising control","Running functions on dedicated hardware","Moving computing to the user","Encrypting all packets"],w:"That separation gives programmability and automation.",r:"Ch2 SDN"},
+{c:2,y:"mc",q:"Which all-cloud layer aggregates traffic from edge sites and serves a geographic region?",o:["Regional cloud","Core cloud","Edge cloud","O&M"],w:"Core cloud = central control and critical functions; edge cloud = closest to users.",r:"Ch2"},
+{c:2,y:"maq",q:"Which are TRAITS of the Service-Oriented Core (SOC)? Select all that apply.",o:["Flexible architecture","Programmability","Smart pipes","Dumb pipes"],n:3,w:"Smart pipes have built-in security, QoS and deep packet inspection.",r:"Ch2 SOC"},
+{c:2,y:"maq",q:"Which FEATURES deliver the SOC's traits? Select all that apply.",o:["CUPS (Control and User Plane Separation)","Service-Based Architecture (SBA)","Network slicing","Native cloud","Dedicated monolithic hardware"],n:4,w:"Monolithic hardware is what the SOC replaced.",r:"Ch2 SOC"},
+{c:2,y:"mc",q:"CUPS separates:",o:["The user plane (data) from the control plane (signalling)","Uplink from downlink","CU from DU","Cloud from edge"],w:"So each plane can scale and evolve independently.",r:"Ch2 SOC"},
+{c:2,y:"mc",q:"The SOC is “access-agnostic”, meaning:",o:["It supports 5G NR plus legacy LTE, Wi-Fi and more","It works without any access network","It only supports 5G","It blocks Wi-Fi"],w:"Seamless service across access technologies.",r:"Ch2 SOC"},
+// ===== Chapter 3 =====
+{c:3,y:"mc",q:"Where was the field of AI established in 1956?",o:["A conference at Dartmouth College","MIT","IBM","Cambridge University"],w:"Marvin Minsky attended; IBM Deep Blue beat Kasparov in 1997.",r:"Ch3 Road map"},
+{c:3,y:"mc",q:"Today's AI is known as:",o:["Weak (narrow) AI","Strong AI","Self-aware AI","General AI"],w:"Narrow AI does the single task it was built for. Strong AI is not yet realised.",r:"Ch3"},
+{c:3,y:"mc",q:"Which AI type drives contemporary AI applications?",o:["Limited Memory AI","Reactive Machines AI","Theory of Mind AI","Self-aware AI"],w:"It learns from past data with a short look-back window.",r:"Ch3 Types of AI"},
+{c:3,y:"mc",q:"Which AI type cannot learn from past experiences at all?",o:["Reactive Machines AI","Limited Memory AI","Theory of Mind AI","Self-aware AI"],w:"Earliest kind; just repeats behaviours.",r:"Ch3"},
+{c:3,y:"mc",q:"Order AI types from simplest to most advanced:",o:["Reactive → Limited Memory → Theory of Mind → Self-aware","Limited Memory → Reactive → Self-aware → Theory of Mind","Theory of Mind → Reactive → Limited Memory → Self-aware","Self-aware → Theory of Mind → Limited Memory → Reactive"],w:"React, Remember, Read minds, Realise self.",r:"Ch3"},
+{c:3,y:"mc",q:"Relationship between AI, ML and DL:",o:["DL ⊂ ML ⊂ AI","AI ⊂ ML ⊂ DL","ML ⊂ DL ⊂ AI","They are unrelated"],w:"Deep learning is a subset of machine learning, which is a subset of AI.",r:"Ch3"},
+{c:3,y:"mc",q:"ML is a combination of:",o:["Data + Model → (Compute) → Prediction","Hardware + Spectrum","Code + Rules only","Sensors + Actuators"],w:"Data = observations; model = expectations/inductive biases; prediction = output.",r:"Ch3"},
+{c:3,y:"mc",q:"Supervised learning with a CATEGORY output (e.g. “stop sign”) is:",o:["Classification","Regression","Clustering","Association mining"],w:"Regression = continuous value (e.g. electricity demand).",r:"Ch3 Supervised"},
+{c:3,y:"mc",q:"Predicting tomorrow's electricity demand (a number) is:",o:["Regression","Classification","Clustering","Anomaly detection"],w:"Continuous output → regression.",r:"Ch3"},
+{c:3,y:"mc",q:"Refining a model by comparing actual vs intended output is called:",o:["Backward propagation of errors","Association mining","Pooling","Beamforming"],w:"Backpropagation.",r:"Ch3"},
+{c:3,y:"mc",q:"Support vector machines are mainly used for:",o:["Classification","Regression only","Clustering","Reinforcement learning"],w:"Linear regression → regression; random forest → both; SVM → classification.",r:"Ch3"},
+{c:3,y:"mc",q:"Automatically splitting data into groups by similarity is:",o:["Clustering","Association mining","Regression","Classification"],w:"Unsupervised.",r:"Ch3 Unsupervised"},
+{c:3,y:"mc",q:"Finding a faulty machine from unusual sensor readings is:",o:["Anomaly detection","Clustering","Association mining","Regression"],w:"Unusual data points.",r:"Ch3"},
+{c:3,y:"mc",q:"Reducing the number of features in a data set (dimensionality reduction) uses:",o:["Latent variable models","Anomaly detection","Classification","Reinforcement learning"],w:"Used for pre-processing.",r:"Ch3"},
+{c:3,y:"mc",q:"The main challenge of reinforcement learning is:",o:["Creating a realistic simulation environment","Labelling data","Having too few antennas","Choosing a frequency band"],w:"E.g. simulating brakes and crashes; then moving the model to the real world.",r:"Ch3 RL"},
+{c:3,y:"mc",q:"A robot learns by trial and error with rewards and penalties. This is:",o:["Reinforcement learning","Supervised learning","Unsupervised learning","Generative AI"],w:"Agent + rewards.",r:"Ch3"},
+{c:3,y:"mc",q:"In an ANN, what does “deep” refer to?",o:["Using many layers","Very large weights","Underwater use","Deep packet inspection"],w:"Multiple layers between input and output.",r:"Ch3 ANN"},
+{c:3,y:"mc",q:"In an ANN, the connections between neurons are called:",o:["Edges","Slices","Pipes","Beams"],w:"Like synapses; each has a weight that's adjusted during learning.",r:"Ch3 ANN"},
+{c:3,y:"mc",q:"A perceptron is:",o:["A supervised learning algorithm for binary classifiers","An unsupervised clustering method","A 5G antenna","A type of RAN"],w:"From the fruit-sorting example notes.",r:"Ch3"},
+{c:3,y:"mc",q:"Correct order of the 4 CNN functions:",o:["Convolution → ReLU → Pooling → Fully Connected","Pooling → Convolution → ReLU → Fully Connected","ReLU → Fully Connected → Convolution → Pooling","Fully Connected → Pooling → ReLU → Convolution"],w:"Extract features → add non-linearity → shrink → classify.",r:"Ch3 CNN"},
+{c:3,y:"mc",q:"What does ReLU actually do in a CNN?",o:["Introduces non-linearity","Shrinks feature maps","Classifies the image","Extracts edges by convolution"],w:"Most real-world data is non-linear.",r:"Ch3 CNN"},
+{c:3,y:"mc",q:"Which CNN step reduces each feature map's size but keeps the important information?",o:["Spatial pooling (down-sampling)","Convolution","ReLU","Fully connected layer"],w:"Pooling.",r:"Ch3"},
+{c:3,y:"mc",q:"Why can CNNs be deeper while using fewer parameters?",o:["The convolution operation","The ReLU function","The fully connected layer","The training labels"],w:"Notes: the convolutional procedure allows fewer parameters but deeper networks.",r:"Ch3"},
+{c:3,y:"mc",q:"LLMs are based on which architecture?",o:["Transformer (with attention)","GAN","CNN only","Perceptron"],w:"Words → word embeddings; attention links them; predict next word.",r:"Ch3 Generative AI"},
+{c:3,y:"mc",q:"A GAN consists of:",o:["A generator that makes fakes and a discriminator that spots them","Two transformers","A CU and a DU","An encoder only"],w:"They compete until images look real.",r:"Ch3"},
+{c:3,y:"mc",q:"Diffusion models generate images by:",o:["Learning to denoise random Gaussian noise","Predicting the next word","Pooling feature maps","Sweeping beams"],w:"DALL-E 2, Imagen, Stable Diffusion.",r:"Ch3"},
+{c:3,y:"mc",q:"Order the AIoT architecture stages:",o:["Collection → Transmission → Processing & Analysis → Decision → Action & Control → Continuous Learning","Transmission → Collection → Decision → Processing → Learning → Action","Decision → Collection → Action → Transmission → Processing → Learning","Processing → Decision → Collection → Learning → Transmission → Action"],w:"Gather, send, analyse, decide, act, keep learning.",r:"Ch3 3.2"},
+{c:3,y:"maq",q:"Which are TOP benefits of AIoT in the notes? Select all that apply.",o:["Real-time data processing and analysis","Predictive maintenance","Enhanced user experience","Energy efficiency","Higher radio frequencies"],n:4,w:"Other benefits: security/anomaly detection, new business models.",r:"Ch3"},
+{c:3,y:"mc",q:"How many layers does cloud-based AIoT have, and what are they?",o:["4: device, connectivity, cloud, user communication","3: collection terminal, connectivity, edge","2: device and cloud","5: device, edge, fog, cloud, user"],w:"Edge-based has 3: collection terminal, connectivity, edge.",r:"Ch3"},
+{c:3,y:"mc",q:"In cloud-based AIoT, mobile apps and web portals form the:",o:["User communication layer","Device layer","Connectivity layer","Cloud layer"],w:"Cloud layer = storage, visualisation, AI engine, APIs.",r:"Ch3"},
+{c:3,y:"mc",q:"In edge-based AIoT, data processing, storage and insight generation are in the:",o:["Edge layer","Collection terminal layer","Connectivity layer","Cloud layer"],w:"Edge-based keeps processing near the devices.",r:"Ch3"},
+{c:3,y:"mc",q:"Which is an example of an edge device in the notes?",o:["Raspberry Pi","Microsoft Azure","Google Drive","AWS"],w:"Also Ultra96 V2, BeagleBone AI, Smart-edge Agile.",r:"Ch3"},
+{c:3,y:"mc",q:"The Catapult Sports system (Golden State Warriors, Liverpool FC) is an example of:",o:["Sports performance monitoring","Wildlife conservation","Personalised nutrition","Financial fraud detection"],w:"Wearables collect heart rate, movement and hydration.",r:"Ch3 3.3"},
+{c:3,y:"maq",q:"Benefits of edge-based surveillance cameras: (select all)",o:["Real-time response","Reduced network load","Privacy (data stays on-premises)","Unlimited cloud storage"],n:3,w:"Local processing.",r:"Ch3 Edge examples"},
+// ===== Chapter 4 =====
+{c:4,y:"maq",q:"Which are the four major 5G & AIoT application areas? Select all that apply.",o:["Smart cities","Smart manufacturing","Healthcare","Smart homes and buildings","Space tourism"],n:4,w:"The four key areas in Ch4.",r:"Ch4"},
+{c:4,y:"maq",q:"Why must 5G and AIoT converge, per the notes? Select all that apply.",o:["Bandwidth and speed requirements","Scalability (huge numbers of devices)","Edge computing for real-time decisions","Data insights and optimisation","5G needs less spectrum than 4G"],n:4,w:"Also: improved connectivity, innovation and future applications.",r:"Ch4 4.1"},
+{c:4,y:"mc",q:"Some firms call the convergence of AI, IoT and 5G:",o:["AIoT5G","IoMT","Industry 5.0","NG-EG"],w:"AIoT5G.",r:"Ch4"},
+{c:4,y:"mc",q:"Industry 4.0 is also called:",o:["Smart manufacturing (the cyber revolution)","Mass production","Steam power","Human-robot collaboration"],w:"Industry 5.0 = humans and robots working together.",r:"Ch4"},
+{c:4,y:"mc",q:"The goal of Industry 5.0 is to:",o:["Integrate humans and robots for collaborative work","Introduce steam power","Introduce electricity","Replace all humans"],w:"Co-bots.",r:"Ch4"},
+{c:4,y:"maq",q:"Two foremost 5G use cases under smart manufacturing: (select all)",o:["Manufacturing automation (e.g. AGVs)","Remote robotic control","Telemedicine","Smart toilets"],n:2,w:"AGVs: automated forklifts, pallet movers, tractors.",r:"Ch4 Smart manufacturing"},
+{c:4,y:"mc",q:"A digital twin is:",o:["A virtual replica of a real system, updated with sensor data","A backup base station","A second SIM card","A cloned AI model"],w:"Used to predict failures and optimise processes.",r:"Ch4 Digital twin"},
+{c:4,y:"mc",q:"IT/OT convergence combines:",o:["Information technology (business data) with operational technology (physical equipment)","Input and output terminals","Internet and telephone","India and Taiwan"],w:"A benefit of digital twins.",r:"Ch4"},
+{c:4,y:"mc",q:"IMDA's six strategic 5G clusters include all EXCEPT:",o:["Space exploration","Maritime operations","Urban mobility","Industry 4.0"],w:"Six: maritime, urban mobility, smart estates, Industry 4.0, consumer applications, government applications.",r:"Ch4 Singapore 5G plan"},
+{c:4,y:"mc",q:"Singapore's first public 5G testbed is at:",o:["PIXEL in One-North","Marina Bay Sands","Changi Airport","Jurong Island"],w:"A shared 5G Living Lab at IMDA's PIXEL.",r:"Ch4"},
+{c:4,y:"mc",q:"IMDA develops 5G talent through:",o:["The Tech Skills Accelerator (TeSA) programme","The FAI","3GPP Release 16","The NGMN"],w:"Including Company-Led Training (CLT).",r:"Ch4"},
+{c:4,y:"mc",q:"IoMT stands for:",o:["Internet of Medical Things","Internet of Mobile Telephones","Integrated Optical Mesh Transport","Internet of Machine Tools"],w:"Connected medical devices.",r:"Ch4 Healthcare"},
+{c:4,y:"mc",q:"Remote robotic surgery mainly needs which 5G key area?",o:["URLLC","mMTC","eMBB","DSS"],w:"1 ms vs 20–40 ms with 4G.",r:"Ch4 Healthcare"},
+{c:4,y:"mc",q:"AR/VR for remote medical education mainly needs:",o:["eMBB","mMTC","URLLC","NSA"],w:"High data rate.",r:"Ch4"},
+{c:4,y:"mc",q:"In the smart home, network slicing lets users get connectivity matching a:",o:["Service Level Agreement (SLA) with the provider","Wi-Fi password","Bluetooth pairing","Power plan"],w:"Speed, quality, latency, reliability, security.",r:"Ch4 Smart home"},
+{c:4,y:"mc",q:"NG-EG in the smart home is the:",o:["Next-Gen Edge Gateway (central router with Wi-Fi and 5G)","Network Exposure Gateway","Next-Gen Energy Grid","New Generation Encryption"],w:"Central network hub.",r:"Ch4"},
+{c:4,y:"mc",q:"Which core function selects the network slice?",o:["NSSF","NRF","NEF","SMSF"],w:"Network Slice Selection Function.",r:"Ch4 5G core"},
+{c:4,y:"mc",q:"Where is MEC (Multi-access Edge Computing) located?",o:["At the edge of the 5G network, close to users","In the core cloud","On the satellite","Inside the UE battery"],w:"Low latency, high bandwidth.",r:"Ch4 5G & AIoT integration"},
+{c:4,y:"maq",q:"Which are 5G & AIoT integration challenges in the notes? Select all that apply.",o:["Infrastructure cost and deployment","Interoperability issues","Data security and privacy","Power consumption","Algorithmic bias","Too much latency reduction"],n:5,w:"Also latency and reliability.",r:"Ch4 Challenges"},
+{c:4,y:"mc",q:"Suggested solution to high 5G infrastructure cost:",o:["Public–private shared infrastructure and incremental upgrades","Ban 5G","Use only mmWave","Remove the core network"],w:"Share costs; upgrade existing infrastructure.",r:"Ch4"},
+{c:4,y:"mc",q:"Suggested solution to algorithmic bias:",o:["Inclusive data practices, bias testing and diverse teams","More antennas","Faster processors","Larger slices"],w:"",r:"Ch4"},
+{c:4,y:"mc",q:"The sheep facial recognition example (NeXtgen Agri) supports which UN SDG?",o:["Goal 2: Zero Hunger","Goal 9: Industry","Goal 14: Life below water","Goal 4: Education"],w:"Matching lambs to ewes to improve farming.",r:"Ch4 UN SDGs"},
+{c:4,y:"mc",q:"Facial recognition door access supports which UN SDG?",o:["Goal 9: Industry, Innovation and Infrastructure","Goal 2: Zero Hunger","Goal 6: Clean water","Goal 13: Climate action"],w:"Infrastructure security.",r:"Ch4"},
+{c:4,y:"mc",q:"Small cells in 5G are:",o:["Low-powered nodes covering small areas, needed for dense deployment","Batteries","Very large towers","Fibre cables"],w:"Macro cells cover broader areas.",r:"Ch4 5G infrastructure"},
+{c:4,y:"mc",q:"When fibre isn't feasible, 5G backhaul uses:",o:["Microwave links","Bluetooth","Zigbee","Copper phone lines only"],w:"Transport network.",r:"Ch4"},
+{c:4,y:"mc",q:"In AIoT infrastructure, which device reduces latency by doing initial processing near the source?",o:["Edge device","Actuator","Cloud server","Data warehouse"],w:"Actuators act on decisions; sensors gather data.",r:"Ch4 AIoT infrastructure"},
+{c:4,y:"mc",q:"Gateways in AIoT handle:",o:["Data aggregation, security and protocol translation","Only power supply","Only display","Only AI training"],w:"They bridge local IoT networks to the cloud.",r:"Ch4"}
+];
+
+const LET="abcdefgh";
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+const B=[];
+MST.forEach((q,i)=>B.push({...q,y:"mc",tp:0,num:i+1,order:q.o.map((_,k)=>k),right:new Set([q.k])}));
+const per={1:0,2:0,3:0,4:0};
+[1,2,3,4].forEach(ch=>EXTRA.filter(q=>q.c===ch).forEach(q=>{const n=q.n||1;const idx=q.o.map((_,k)=>k);const r=rng(B.length*7919+31);for(let k=idx.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}
+  B.push({...q,tp:ch,num:++per[ch],order:idx,right:new Set([...Array(n).keys()])})}));
+B.forEach((q,i)=>{q.id=i+1;q.pick=new Set();q.done=false});
+const fTop=document.getElementById("fTop"),fCh=document.getElementById("fCh");
+fTop.innerHTML+=Object.entries(CHAPTERS).map(([k,v])=>`<option value="${k}">More: Ch${k} ${v}</option>`).join("");
+fCh.innerHTML+=Object.entries(CHAPTERS).map(([k,v])=>`<option value="${k}">Ch${k}: ${v}</option>`).join("");
+const nm=B.filter(q=>q.y==="mc").length;
+document.getElementById("summary").innerHTML=`<span><b>${B.length}</b> questions</span><span><b>60</b> MST practice</span><span><b>${B.length-60}</b> extra from the notes</span><span><b>${nm}</b> MCQ</span><span><b>${B.length-nm}</b> MAQ</span><span><b>${B.filter(q=>q.f).length}</b> flagged</span>`;
+let showAll=false;
+const GROUP=tp=>tp===0?"MST practice quiz":`More questions · Chapter ${tp}: ${CHAPTERS[tp]}`;
+function keyLetters(q){return q.order.map((oi,pos)=>q.right.has(oi)?LET[pos]:null).filter(Boolean).join(", ")}
+function answerHtml(q){const res=q.done?(()=>{const ok=[...q.right].every(i=>q.pick.has(i))&&[...q.pick].every(i=>q.right.has(i));return `<span class="res ${ok?"good":"bad"}">${ok?"Correct.":"Not quite."}</span> `})():"";
+  return `<div class="ans">${res}<span class="key">Answer: ${keyLetters(q)}</span>${q.w?" · "+q.w:""} <span class="src">(${q.r})</span>${q.f?`<div class="flagtxt"><b>Note:</b> ${q.f}</div>`:""}</div>`}
+function card(q){const reveal=showAll||q.done;
+  const opts=q.order.map((oi,pos)=>{let cls="";if(q.pick.has(oi))cls="sel";if(reveal){if(q.right.has(oi))cls=q.done?(q.pick.has(oi)?"right":"missed"):"right";else if(q.pick.has(oi)&&q.done)cls="wrong"}
+    return `<li><button type="button" data-q="${q.id}" data-o="${oi}" class="${cls}"${reveal?" disabled":""} role="${q.y==="maq"?"checkbox":"radio"}" aria-checked="${q.pick.has(oi)}"><span class="box" aria-hidden="true"></span><span class="k">${LET[pos]})</span><span>${q.o[oi]}</span></button></li>`}).join("");
+  return `<article class="q ${q.y==="maq"?"maqq":""}" id="q${q.id}"><span class="qn">${q.tp===0?"Q"+q.num:q.num}</span><div class="badges"><span class="badge ${q.y}">${q.y==="maq"?"MAQ · select all that apply":"MCQ · one answer"}</span>${q.tp===0?`<span class="badge tut">MST · Q${q.num}</span>`:""}<span class="badge">Ch${q.c}</span>${q.f?`<span class="badge flag">Check this one</span>`:""}<span class="badge">${q.r}</span></div>
+  <p class="stem">${q.q}</p><ol class="opts">${opts}</ol>
+  ${reveal?answerHtml(q)+(q.done?`<div class="acts"><button class="btn" type="button" data-restart="${q.id}">Restart question</button></div>`:""):`<div class="acts"><button class="btn" type="button" data-check="${q.id}">Check</button><button class="btn" type="button" data-reveal="${q.id}">Show answer</button></div>`}</article>`}
+function render(){const tp=fTop.value,ch=fCh.value,t=document.getElementById("fType").value,term=document.getElementById("fSearch").value.trim().toLowerCase();
+  let list=B.filter(q=>(tp===""||q.tp==tp)&&(!ch||q.c==ch)&&(!t||(t==="flag"?q.f:q.y===t))&&(!term||(q.q+" "+q.o.join(" ")+" "+q.w).toLowerCase().includes(term)));
+  const shuf=document.getElementById("fOrd").value==="shuf";if(shuf){list=list.slice();for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}}
+  document.getElementById("count").textContent=`Showing ${list.length} of ${B.length}`;
+  let html="",last=null;for(const q of list){if(!shuf&&q.tp!==last){html+=`<h2 class="tophead">${GROUP(q.tp)}<small>${list.filter(x=>x.tp===q.tp).length} questions</small></h2>`;last=q.tp}html+=card(q)}
+  document.getElementById("list").innerHTML=html||`<div class="empty">No questions match. Clear the search or change the filters.</div>`}
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.o!=null){const q=B[b.dataset.q-1];if(q.done)return;const oi=+b.dataset.o;if(q.y==="maq"){q.pick.has(oi)?q.pick.delete(oi):q.pick.add(oi)}else q.pick=new Set([oi]);rerender(q)}
+  else if(b.dataset.check){const q=B[b.dataset.check-1];if(!q.pick.size){b.textContent="Pick first";return}q.done=true;rerender(q)}
+  else if(b.dataset.restart){const q=B[b.dataset.restart-1];q.done=false;q.pick=new Set();rerender(q)}
+  else if(b.dataset.reveal){const q=B[b.dataset.reveal-1];q.done=true;rerender(q)}});
+function rerender(q){document.getElementById("q"+q.id).outerHTML=card(q)}
+["fTop","fCh","fType","fOrd"].forEach(id=>document.getElementById(id).onchange=render);
+document.getElementById("fSearch").oninput=render;
+document.getElementById("resetAll").onclick=()=>{B.forEach(q=>{q.done=false;q.pick=new Set()});render()};
+document.getElementById("showAll").onclick=function(){showAll=!showAll;this.classList.toggle("on",showAll);this.setAttribute("aria-pressed",showAll);this.textContent=showAll?"Hide answers":"Show all answers";render()};
+render();
+
+/* ---------- exclusive "only the 60" mode ---------- */
+let MODE="all";
+function setMode(m){MODE=m;
+  document.querySelectorAll("#modeBar .seg").forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  fTop.value=m==="mst"?"0":"";fTop.disabled=m==="mst";
+  const ts=document.getElementById("tSet");ts.querySelector('option[value="all"]').hidden=m==="mst";
+  if(m==="mst"&&ts.value==="all")ts.value="mst";
+  [...ts.options].forEach(o=>{if(/^[1-4]$/.test(o.value))o.textContent=`Chapter ${o.value} only`+(m==="mst"?" (MST questions)":"")});
+  try{localStorage.setItem("et0743-mode",m)}catch(e){}
+  render()}
+document.getElementById("modeBar").addEventListener("click",e=>{const b=e.target.closest(".seg");if(b)setMode(b.dataset.mode)});
+/* Two-click confirm on the button itself (pop-up dialogs are blocked inside claude.ai). */
+function armed(btn,label,fn){if(btn.dataset.armed){clearTimeout(btn._t);delete btn.dataset.armed;btn.textContent=btn.dataset.lbl;btn.classList.remove("arm");fn();return}
+  btn.dataset.lbl=btn.textContent;btn.dataset.armed="1";btn.textContent=label;btn.classList.add("arm");
+  btn._t=setTimeout(()=>{delete btn.dataset.armed;btn.textContent=btn.dataset.lbl;btn.classList.remove("arm")},4000)}
+/* ---------- test mode ---------- */
+const T={qs:[],i:0,rec:[],pick:new Set(),done:false,end:false};
+const $t=id=>document.getElementById(id);
+function tShow(on){$t("test").hidden=!on;["startBox","list","modeBar"].forEach(id=>$t(id).hidden=on);document.querySelector(".bar").hidden=on;document.querySelector("header.intro").hidden=on;window.scrollTo(0,0)}
+function tScoreNow(){return T.rec.filter(r=>r&&r.ok).length}
+function tBegin(qs){T.qs=qs;T.i=0;T.rec=[];T.end=false;tShow(true);tDraw()}
+function tShuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+$t("tStart").onclick=()=>{const s=$t("tSet").value,n=+$t("tNum").value,shuf=$t("tShuf").checked;
+  let qs=B.filter(q=>(MODE!=="mst"||q.tp===0)&&(s==="mst"?q.tp===0:s==="all"?true:q.c==s));
+  if(n&&n<qs.length){qs=tShuffle(qs).slice(0,n);if(!shuf)qs.sort((a,b)=>a.id-b.id)}
+  else if(shuf)qs=tShuffle(qs);
+  tBegin(qs)};
+$t("tQuit").onclick=function(){if(T.end||!T.rec.length){tShow(false);return}armed(this,"Click again to quit (score lost)",()=>tShow(false))};
+$t("tBack").onclick=()=>{if(T.end){T.end=false;T.i=T.qs.length-1;tDraw();return}if(T.i>0){T.i--;tDraw()}};
+function tOk(q,p){return [...q.right].every(i=>p.has(i))&&[...p].every(i=>q.right.has(i))}
+function tLock(q,pick){$t("tBody").querySelectorAll("[data-to]").forEach(x=>{const oi=+x.dataset.to;x.disabled=true;x.classList.remove("sel");if(q.right.has(oi))x.classList.add(pick.has(oi)?"right":"missed");else if(pick.has(oi))x.classList.add("wrong")});
+  const ok=tOk(q,pick);
+  $t("tAns").innerHTML=`<div class="ans"><span class="res ${ok?"good":"bad"}">${ok?"Correct!":"Not quite."}</span> <span class="key">Answer: ${keyLetters(q)}</span>${q.w?" · "+q.w:""} <span class="src">(${q.r})</span>${q.f?`<div class="flagtxt"><b>Note:</b> ${q.f}</div>`:""}</div>`;
+  $t("tSubmit").textContent=T.i+1<T.qs.length?"Next question →":"See my result"}
+function tHead(){$t("tProg").textContent=T.end?"Finished":`Question ${T.i+1} of ${T.qs.length}`;$t("tScore").textContent=`Score: ${tScoreNow()}`;
+  $t("tFill").style.width=(T.end?100:T.rec.filter(Boolean).length/T.qs.length*100)+"%";
+  $t("tBack").disabled=!T.end&&T.i===0;$t("tBack").textContent=T.end?"← Back to last question":"← Back"}
+function tDraw(){const q=T.qs[T.i],rec=T.rec[T.i];T.pick=new Set();T.done=!!rec;
+  const opts=q.order.map((oi,pos)=>`<li><button type="button" data-to="${oi}" role="${q.y==="maq"?"checkbox":"radio"}" aria-checked="false"><span class="box" aria-hidden="true"></span><span class="k">${LET[pos]})</span><span>${q.o[oi]}</span></button></li>`).join("");
+  $t("tBody").innerHTML=`<article class="q ${q.y==="maq"?"maqq":""}"><span class="qn">${T.i+1}</span><div class="badges"><span class="badge ${q.y}">${q.y==="maq"?"MAQ · select all that apply":"MCQ · one answer"}</span>${q.tp===0?`<span class="badge tut">MST · Q${q.num}</span>`:""}<span class="badge">Ch${q.c}</span>${rec?`<span class="badge">Already answered</span>`:""}</div><p class="stem">${q.q}</p><ol class="opts">${opts}</ol><div class="acts"><button class="btn go" type="button" id="tSubmit">Submit</button><span class="fbmsg" id="tMsg"></span></div><div id="tAns"></div></article>`;
+  if(rec)tLock(q,rec.pick);
+  tHead()}
+$t("tBody").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=T.qs[T.i];
+  if(b.dataset.to!=null){if(T.done)return;const oi=+b.dataset.to;if(q.y==="maq"){T.pick.has(oi)?T.pick.delete(oi):T.pick.add(oi)}else T.pick=new Set([oi]);
+    $t("tBody").querySelectorAll("[data-to]").forEach(x=>{const on=T.pick.has(+x.dataset.to);x.classList.toggle("sel",on);x.setAttribute("aria-checked",on)})}
+  else if(b.id==="tSubmit"){
+    if(!T.done){if(!T.pick.size){$t("tMsg").textContent="Pick an answer first.";return}
+      T.done=true;T.rec[T.i]={pick:new Set(T.pick),ok:tOk(q,T.pick)};$t("tMsg").textContent="";tLock(q,T.pick);tHead();$t("tSubmit").focus()}
+    else{T.i++;if(T.i<T.qs.length)tDraw();else{T.i=T.qs.length-1;tEnd()}}}
+  else if(b.id==="tRetry"){tBegin(T.qs.filter((q,i)=>!T.rec[i]||!T.rec[i].ok))}
+  else if(b.id==="tAgain"){tBegin(T.qs.slice())}
+  else if(b.id==="tBackList"){tShow(false)}});
+function tEnd(){T.end=true;const n=T.qs.length,score=tScoreNow(),pc=Math.round(score/n*100);
+  const wrong=T.qs.map((q,i)=>({q,r:T.rec[i]})).filter(x=>!x.r||!x.r.ok);
+  const msg=pc>=80?"Excellent, you're ready.":pc>=60?"Good. Review the ones you missed.":"Keep going. Review the misses, then try again.";
+  const list=(q,set)=>q.order.map((oi,pos)=>set.has(oi)?LET[pos]+") "+q.o[oi]:null).filter(Boolean).join("; ");
+  const rev=wrong.map(({q,r})=>`<div class="rv"><p class="stem">${q.tp===0?"MST Q"+q.num+": ":""}${q.q}</p><p><span class="bad">You chose: ${r?list(q,r.pick):"(skipped)"}</span><br><span class="good">Answer: ${list(q,q.right)}</span></p><p class="src">${q.w||""} (${q.r})</p></div>`).join("");
+  $t("tBody").innerHTML=`<div class="result"><div class="big">${score} / ${n}</div><div class="pc">${pc}%</div><p>${msg}</p><div class="acts">${wrong.length?`<button class="btn go" type="button" id="tRetry">Retry the ${wrong.length} I got wrong</button>`:""}<button class="btn" type="button" id="tAgain">Take this quiz again</button><button class="btn" type="button" id="tBackList">Back to all questions</button></div></div>${wrong.length?`<h3 class="rvh">Review: what you got wrong</h3>${rev}`:`<p class="allright">No mistakes. 🎉</p>`}`;
+  tHead()}
+
+/* ---------- reset & refresh, copy ---------- */
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("on"),2200)}
+function copyText(t){const done=()=>toast("Copied ✓");
+  const fallback=()=>{const ta=document.getElementById("copyTxt");ta.value=t;document.getElementById("copyBox").hidden=false;ta.focus();ta.select();
+    try{if(document.execCommand("copy")){document.getElementById("copyBox").hidden=true;done()}}catch(e){}};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,fallback);else fallback()}
+document.getElementById("copyClose").onclick=()=>document.getElementById("copyBox").hidden=true;
+function qText(q,n,withAns){const opts=q.order.map((oi,pos)=>`   ${LET[pos]}) ${q.o[oi]}`).join("\n");
+  return `${n}. ${q.q}${q.y==="maq"?" (select all that apply)":""}\n${opts}`+(withAns?`\n   Answer: ${keyLetters(q)}${q.w?" | "+q.w:""}`:"")}
+document.getElementById("copyQs").onclick=()=>{const ids=[...document.querySelectorAll("#list article.q")].map(a=>+a.id.slice(1));
+  if(!ids.length){toast("Nothing to copy");return}
+  const head=MODE==="mst"?"ET0743 5G & AIoT: the 60 MST practice questions":"ET0743 5G & AIoT practice questions";
+  copyText(head+"\n\n"+ids.map((id,i)=>{const q=B[id-1];return qText(q,q.tp===0?"Q"+q.num:i+1,showAll||q.done)}).join("\n\n"))};
+document.getElementById("tCopy").onclick=()=>{const q=T.qs[T.i];if(!q){toast("Nothing to copy");return}copyText(qText(q,"Q"+(T.i+1),T.done))};
+document.getElementById("tRestart").onclick=function(){if(!T.rec.length){tBegin(T.qs.slice());return}armed(this,"Click again to restart",()=>tBegin(T.qs.slice()))};
+document.getElementById("refreshAll").onclick=function(){armed(this,"Click again to reset everything",doReset)};
+function doReset(){
+  B.forEach(q=>{q.done=false;q.pick=new Set()});
+  ["fCh","fType","fOrd"].forEach(id=>document.getElementById(id).value="");document.getElementById("fSearch").value="";
+  if(showAll)document.getElementById("showAll").click();
+  document.getElementById("tNum").value="0";document.getElementById("tShuf").checked=false;
+  if(!document.getElementById("test").hidden)tShow(false);
+  setMode(MODE);window.scrollTo(0,0);toast("Reset ✓")}
+const toTop=document.getElementById("toTop");toTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+addEventListener("scroll",()=>{toTop.hidden=scrollY<600||!document.getElementById("test").hidden},{passive:true});
+try{if(localStorage.getItem("et0743-mode")==="mst")setMode("mst")}catch(e){}
+</script>
